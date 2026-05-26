@@ -1,8 +1,36 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "ログイン";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="login-container">
+
+    <div class="login-card">
+        <h1>社員情報管理システム</h1>
+
+        <form method="post">
+
+            <div class="login-row">
+                <label>社員番号</label>
+                <input type="text" name="employeeNo" />
+            </div>
+
+            <div class="login-row">
+                <label>パスワード</label>
+                <input type="password" name="password" />
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="login-error">
+                    @ViewBag.Error
+                </div>
+            }
+
+            <button type="submit" class="login-button">
+                ログイン
+            </button>
+
+        </form>
+    </div>
+
 </div>

@@ -1,0 +1,264 @@
+<mxfile host="65bd71144e">
+    <diagram id="Y8CErX77_Z3w-vCVWW5G" name="ページ1">
+        <mxGraphModel dx="1326" dy="779" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=white;strokeColor=black;fontSize=10" vertex="1" parent="1">
+                    <mxGeometry x="50" y="60" width="160" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="3" value="EmployeeViewModel" style="text;fontSize=10;fontStyle=1;fillColor=none;strokeColor=none;align=center" vertex="1" parent="1">
+                    <mxGeometry x="50" y="60" width="160" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="4" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="50" y="90" width="160" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="5" value="- employee_no: string&#xa;- name: string&#xa;- gender: string&#xa;- email: string&#xa;- hire_date: DateTime&#xa;- dept_id: int" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="50" y="92" width="160" height="78" as="geometry"/>
+                </mxCell>
+                <mxCell id="6" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="50" y="162" width="160" height="8" as="geometry"/>
+                </mxCell>
+                <mxCell id="7" value="+ Validate(): bool&#xa;+ GetDisplayName(): string" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="50" y="164" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="8" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=white;strokeColor=black;fontSize=10" vertex="1" parent="1">
+                    <mxGeometry x="250" y="60" width="160" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="9" value="ConfirmationViewModel" style="text;fontSize=10;fontStyle=1;fillColor=none;strokeColor=none;align=center" vertex="1" parent="1">
+                    <mxGeometry x="250" y="60" width="160" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="10" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="250" y="90" width="160" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="11" value="- message: string&#xa;- employeeData: EmployeeViewModel&#xa;- isConfirmed: bool" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="250" y="92" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="12" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="250" y="162" width="160" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="13" value="+ ShowConfirmation(): void&#xa;+ Confirm(): void&#xa;+ Cancel(): void" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="250" y="164" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="14" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=white;strokeColor=black;fontSize=10" vertex="1" parent="1">
+                    <mxGeometry x="50" y="320" width="160" height="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="15" value="EmployeeController" style="text;fontSize=10;fontStyle=1;fillColor=none;strokeColor=none;align=center" vertex="1" parent="1">
+                    <mxGeometry x="50" y="320" width="160" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="16" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="50" y="350" width="160" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="17" value="- employeeService: IEmployeeService&#xa;- logger: ILogger" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="50" y="352" width="160" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="18" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="50" y="392" width="160" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="19" value="+ CreateForm(): View&#xa;+ Create(viewModel): IActionResult&#xa;+ Confirm(viewModel): IActionResult&#xa;+ Cancel(): IActionResult" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="50" y="394" width="160" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="20" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=white;strokeColor=black;fontSize=10" vertex="1" parent="1">
+                    <mxGeometry x="270" y="320" width="160" height="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="21" value="EmployeeService" style="text;fontSize=10;fontStyle=1;fillColor=none;strokeColor=none;align=center" vertex="1" parent="1">
+                    <mxGeometry x="270" y="320" width="160" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="22" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="270" y="350" width="160" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="23" value="- employeeRepository: IEmployeeRepository&#xa;- validator: IValidator" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="270" y="352" width="160" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="24" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="270" y="392" width="160" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="25" value="+ ValidateEmployee(data): ValidationResult&#xa;+ CreateEmployee(data): Employee&#xa;+ CheckDuplicate(empNo): bool" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="270" y="394" width="160" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="26" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=white;strokeColor=black;fontSize=10" vertex="1" parent="1">
+                    <mxGeometry x="500" y="320" width="160" height="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="27" value="EmployeeRepository" style="text;fontSize=10;fontStyle=1;fillColor=none;strokeColor=none;align=center" vertex="1" parent="1">
+                    <mxGeometry x="500" y="320" width="160" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="28" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="500" y="350" width="160" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="29" value="- dbContext: ApplicationDbContext&#xa;- logger: ILogger" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="500" y="352" width="160" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="30" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="500" y="392" width="160" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="31" value="+ Add(employee): int&#xa;+ SaveChanges(): bool&#xa;+ GetByEmployeeNo(empNo): Employee" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="500" y="394" width="160" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="32" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=white;strokeColor=black;fontSize=10" vertex="1" parent="1">
+                    <mxGeometry x="760" y="310" width="160" height="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="33" value="Employee" style="text;fontSize=10;fontStyle=1;fillColor=none;strokeColor=none;align=center" vertex="1" parent="1">
+                    <mxGeometry x="760" y="310" width="160" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="34" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="760" y="340" width="160" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="35" value="- id: int&#xa;- employee_no: string&#xa;- name: string&#xa;- gender: string&#xa;- email: string&#xa;- hire_date: DateTime&#xa;- dept_id: int&#xa;- status: string" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="760" y="342" width="160" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="36" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="760" y="422" width="160" height="38" as="geometry"/>
+                </mxCell>
+                <mxCell id="37" value="+ ToString(): string" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="760" y="440" width="160" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="38" value="&amp;lt;call&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;fontSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0" edge="1" parent="1" source="2" target="14">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="39" value="&amp;lt;call&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;fontSize=9;exitX=0.5;exitY=1;entryX=0.75;entryY=0" edge="1" parent="1" source="8" target="14">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="40" value="&amp;lt;call&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;fontSize=9;exitX=1;exitY=0.5;entryX=0;entryY=0.5" edge="1" parent="1" source="14" target="20">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="41" value="&amp;lt;call&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;fontSize=9;exitX=1;exitY=0.5;entryX=0;entryY=0.5" edge="1" parent="1" source="20" target="26">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="42" value="&amp;lt;call&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;fontSize=9;exitX=1;exitY=0.5;entryX=0;entryY=0.5" edge="1" parent="1" source="26" target="32">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="44" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=white;strokeColor=black;fontSize=10" vertex="1" parent="1">
+                    <mxGeometry x="50" y="620" width="160" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="45" value="DepartmentViewModel" style="text;fontSize=10;fontStyle=1;fillColor=none;strokeColor=none;align=center" vertex="1" parent="1">
+                    <mxGeometry x="50" y="620" width="160" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="46" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="50" y="650" width="160" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="47" value="- dept_name: string" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="50" y="652" width="160" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="48" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="50" y="697" width="160" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="49" value="+ Validate(): bool&#xa;+ GetDisplayName(): string" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="50" y="699" width="160" height="81" as="geometry"/>
+                </mxCell>
+                <mxCell id="50" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=white;strokeColor=black;fontSize=10" vertex="1" parent="1">
+                    <mxGeometry x="250" y="620" width="170" height="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="51" value="DepartmentConfirmationViewModel" style="text;fontSize=10;fontStyle=1;fillColor=none;strokeColor=none;align=center" vertex="1" parent="1">
+                    <mxGeometry x="250" y="620" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="52" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="250" y="650" width="170" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="53" value="- message: string&#xa;- departmentData: DepartmentViewModel&#xa;- isConfirmed: bool" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="250" y="652" width="170" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="54" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="250" y="722" width="170" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="55" value="+ ShowConfirmation(): void&#xa;+ Confirm(): void&#xa;+ Cancel(): void" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="250" y="724" width="170" height="66" as="geometry"/>
+                </mxCell>
+                <mxCell id="56" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=white;strokeColor=black;fontSize=10" vertex="1" parent="1">
+                    <mxGeometry x="50" y="870" width="160" height="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="57" value="DepartmentController" style="text;fontSize=10;fontStyle=1;fillColor=none;strokeColor=none;align=center" vertex="1" parent="1">
+                    <mxGeometry x="50" y="870" width="160" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="58" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="50" y="900" width="160" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="59" value="- departmentService: IDepartmentService&#xa;- logger: ILogger" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="50" y="902" width="160" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="60" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="50" y="942" width="160" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="61" value="+ CreateForm(): View&#xa;+ Create(viewModel): IActionResult&#xa;+ Confirm(viewModel): IActionResult&#xa;+ Cancel(): IActionResult" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="50" y="944" width="160" height="116" as="geometry"/>
+                </mxCell>
+                <mxCell id="62" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=white;strokeColor=black;fontSize=10" vertex="1" parent="1">
+                    <mxGeometry x="250" y="870" width="160" height="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="63" value="DepartmentService" style="text;fontSize=10;fontStyle=1;fillColor=none;strokeColor=none;align=center" vertex="1" parent="1">
+                    <mxGeometry x="250" y="870" width="160" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="64" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="250" y="900" width="160" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="65" value="- departmentRepository: IDepartmentRepository&#xa;- validator: IValidator" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="250" y="902" width="160" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="66" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="250" y="942" width="160" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="67" value="+ ValidateDepartment(data): ValidationResult&#xa;+ CreateDepartment(data): Department&#xa;+ CheckDuplicate(deptName): bool" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="250" y="944" width="160" height="116" as="geometry"/>
+                </mxCell>
+                <mxCell id="68" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=white;strokeColor=black;fontSize=10" vertex="1" parent="1">
+                    <mxGeometry x="480" y="870" width="170" height="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="69" value="DepartmentRepository" style="text;fontSize=10;fontStyle=1;fillColor=none;strokeColor=none;align=center" vertex="1" parent="1">
+                    <mxGeometry x="480" y="870" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="70" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="480" y="900" width="170" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="71" value="- dbContext: ApplicationDbContext&#xa;- logger: ILogger" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="480" y="902" width="170" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="72" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="480" y="942" width="170" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="73" value="+ Add(department): int&#xa;+ SaveChanges(): bool&#xa;+ GetByDeptName(deptName): Department" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="480" y="944" width="170" height="116" as="geometry"/>
+                </mxCell>
+                <mxCell id="74" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=white;strokeColor=black;fontSize=10" vertex="1" parent="1">
+                    <mxGeometry x="720" y="880" width="160" height="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="75" value="Department" style="text;fontSize=10;fontStyle=1;fillColor=none;strokeColor=none;align=center" vertex="1" parent="1">
+                    <mxGeometry x="720" y="880" width="160" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="76" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="720" y="910" width="160" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="77" value="- id: int&#xa;- dept_name: string&#xa;- created_at: DateTime&#xa;- updated_at: DateTime" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="720" y="912" width="160" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="78" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;strokeColor=black" vertex="1" parent="1">
+                    <mxGeometry x="720" y="972" width="160" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="79" value="+ ToString(): string" style="text;fontSize=9;fillColor=none;strokeColor=none;align=left;verticalAlign=top;spacingLeft=5" vertex="1" parent="1">
+                    <mxGeometry x="720" y="974" width="160" height="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="80" value="&amp;lt;&amp;lt;call&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;fontSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0" edge="1" parent="1" source="44" target="56">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="81" value="&amp;lt;&amp;lt;call&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;fontSize=9;exitX=0.5;exitY=1;entryX=0.75;entryY=0" edge="1" parent="1" source="50" target="56">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="82" value="&amp;lt;&amp;lt;call&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;fontSize=9;exitX=1;exitY=0.5;entryX=0;entryY=0.5" edge="1" parent="1" source="56" target="62">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="83" value="&amp;lt;&amp;lt;call&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;fontSize=9;exitX=1;exitY=0.5;entryX=0;entryY=0.5" edge="1" parent="1" source="62" target="68">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="84" value="&amp;lt;&amp;lt;call&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;fontSize=9;exitX=1;exitY=0.5;entryX=0;entryY=0.5" edge="1" parent="1" source="68" target="74">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="85" value="部門登録機能" style="text;fontSize=12;fontStyle=1;fillColor=none;strokeColor=none;align=left" vertex="1" parent="1">
+                    <mxGeometry x="50" y="585" width="200" height="25" as="geometry"/>
+                </mxCell>
+                <mxCell id="86" value="社員登録機能" style="text;fontSize=12;fontStyle=1;fillColor=none;strokeColor=none;align=left" vertex="1" parent="1">
+                    <mxGeometry x="60" y="20" width="200" height="25" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

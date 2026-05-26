@@ -1,0 +1,179 @@
+@using EmployeeManagementWeb.Infrastructures.Entities
+@model List<EmployeeManagementWeb.Controllers.UserSettingViewModel>
+
+@{
+    ViewData["Title"] = "設定";
+
+    var selectedUser = ViewBag.SelectedUser as UserTable;
+    var employees = ViewBag.Employees as List<EmpTable>;
+    bool createMode = ViewBag.CreateMode ?? false;
+}
+
+<div class="employee-page">
+
+    <section class="employee-left">
+        <div class="panel-title">ログインユーザー管理</div>
+
+        <div class="table-wrapper">
+            <table class="employee-table">
+                <thead>
+                    <tr>
+                        <th>名前</th>
+                        <th>部門</th>
+                        <th>社員番号</th>
+                        <th>パスワード</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-controller="Setting"
+                                   asp-action="Index"
+                                   asp-route-selectedId="@user.Id">
+                                    @user.Name
+                                </a>
+                            </td>
+                            <td>@user.DeptName</td>
+                            <td>@user.EmployeeNo</td>
+                            <td>@user.Password</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="new-button-area">
+            <a asp-controller="Setting"
+               asp-action="Index"
+               asp-route-createMode="true"
+               class="new-button">
+                ＋ ユーザー追加
+            </a>
+        </div>
+    </section>
+
+    <section class="employee-right">
+
+        <div class="panel-title">画面設定</div>
+
+        <div class="setting-color-area">
+            <button type="button" class="color-button blue" onclick="changeTheme('blue')">青</button>
+            <button type="button" class="color-button green" onclick="changeTheme('green')">緑</button>
+            <button type="button" class="color-button pink" onclick="changeTheme('pink')">桃</button>
+        </div>
+
+        <hr />
+
+        @if (createMode)
+        {
+            <a class="close-detail"
+               asp-controller="Setting"
+               asp-action="Index">×</a>
+
+            <div class="panel-title">ユーザー追加</div>
+
+            <form asp-controller="Setting"
+                  asp-action="Create"
+                  method="post"
+                  class="compact-form"
+                  onsubmit="return confirmDepartment();">
+
+                <div class="form-grid">
+                    <label>社員</label>
+                    <select name="employeeNo" id="employeeSelect" required>
+                        @foreach (var emp in employees!)
+                        {
+                            <option value="@emp.EmployeeNo"
+                                    data-dept="@emp.Dept?.DeptName">
+                                @emp.Name / @emp.Dept?.DeptName / @emp.EmployeeNo
+                            </option>
+                        }
+                    </select>
+
+                    <label>パスワード</label>
+                    <input type="text" name="password" required />
+                </div>
+
+                <div class="button-area">
+                    <button type="submit" class="update-button">登録</button>
+                </div>
+            </form>
+        }
+        else if (selectedUser != null)
+        {
+            <a class="close-detail"
+               asp-controller="Setting"
+               asp-action="Index">×</a>
+
+            <div class="panel-title">ユーザー情報</div>
+
+            <form asp-controller="Setting"
+                  asp-action="Update"
+                  method="post"
+                  class="compact-form">
+
+                <input type="hidden" name="id" value="@selectedUser.Id" />
+
+                <div class="form-grid">
+                    <label>社員</label>
+                    <select name="employeeNo">
+                        @foreach (var emp in employees!)
+                        {
+                            <option value="@emp.EmployeeNo"
+                                    selected="@(selectedUser.EmployeeNo == emp.EmployeeNo)">
+                                @emp.Name / @emp.Dept?.DeptName / @emp.EmployeeNo
+                            </option>
+                        }
+                    </select>
+
+                    <label>パスワード</label>
+                    <input type="text" name="password" value="@selectedUser.Password" />
+                </div>
+
+                <div class="button-area">
+                    <button type="submit" class="update-button">更新</button>
+                </div>
+            </form>
+
+            <form asp-controller="Setting"
+                  asp-action="Delete"
+                  method="post"
+                  class="delete-form"
+                  onsubmit="return confirm('本当に削除しますか？');">
+                <input type="hidden" name="id" value="@selectedUser.Id" />
+                <button type="submit" class="delete-button">削除</button>
+            </form>
+        }
+        else
+        {
+            <div class="empty-detail">
+                名前をクリックすると編集できます。
+            </div>
+        }
+
+    </section>
+
+</div>
+
+<script>
+    function changeTheme(theme) {
+        document.body.classList.remove('theme-blue', 'theme-green', 'theme-pink');
+        document.body.classList.add('theme-' + theme);
+        localStorage.setItem('theme', theme);
+    }
+
+    function confirmDepartment() {
+        const select = document.getElementById('employeeSelect');
+        const selected = select.options[select.selectedIndex];
+        const deptName = selected.dataset.dept || '';
+
+        if (!deptName.includes('経営')) {
+            return confirm(deptName + 'ですが、ログインユーザーとして追加してもよろしいですか？');
+        }
+
+        return true;
+    }
+</script>

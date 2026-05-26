@@ -1,24 +1,38 @@
-using System.Diagnostics;
+using EmployeeManagementWeb.Infrastructures;
 using Microsoft.AspNetCore.Mvc;
-using EmployeeManagement.Web.Models;
+using Microsoft.EntityFrameworkCore;
 
-namespace EmployeeManagement.Web.Controllers;
+namespace EmployeeManagementWeb.Controllers;
 
 public class HomeController : Controller
 {
+    private readonly AppDbContext _context;
+
+    public HomeController(AppDbContext context)
+    {
+        _context = context;
+    }
+
+    [HttpGet]
     public IActionResult Index()
     {
         return View();
     }
 
-    public IActionResult Privacy()
+    [HttpPost]
+    public async Task<IActionResult> Index(string employeeNo, string password)
     {
-        return View();
-    }
+        var user = await _context.UserTable
+            .FirstOrDefaultAsync(u =>
+                u.EmployeeNo == employeeNo &&
+                u.Password == password);
 
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Error()
-    {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        if (user == null)
+        {
+            ViewBag.Error = "社員番号またはパスワードが違います";
+            return View();
+        }
+
+        return RedirectToAction("Index", "Employee");
     }
 }

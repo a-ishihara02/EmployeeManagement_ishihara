@@ -1,0 +1,237 @@
+@using EmployeeManagementWeb.Infrastructures.Entities
+@model List<EmployeeManagementWeb.Infrastructures.Entities.EmpTable>
+
+@{
+    ViewData["Title"] = "社員一覧";
+
+    var selectedEmployee = ViewBag.SelectedEmployee as EmpTable;
+    var departments = ViewBag.Departments as List<DeptTable>;
+    bool createMode = ViewBag.CreateMode ?? false;
+}
+
+<div class="employee-page">
+
+    <section class="employee-left">
+        <form asp-controller="Employee" asp-action="Index" method="get" class="toolbar">
+            
+
+            <select name="sortBy" class="sort-select">
+                <option value="employeeNo" selected="@(ViewBag.SortBy == "employeeNo")">社員番号</option>
+                <option value="name" selected="@(ViewBag.SortBy == "name")">氏名</option>
+                <option value="dept" selected="@(ViewBag.SortBy == "dept")">部門</option>
+                <option value="position" selected="@(ViewBag.SortBy == "position")">区分</option>
+                <option value="status" selected="@(ViewBag.SortBy == "status")">在籍状態</option>
+                <option value="hireDate" selected="@(ViewBag.SortBy == "hireDate")">入社日</option>
+            </select>
+
+            
+
+            <select name="order" class="sort-select">
+                <option value="asc" selected="@(ViewBag.Order == "asc")">昇順</option>
+                <option value="desc" selected="@(ViewBag.Order == "desc")">降順</option>
+            </select>
+
+            <button type="submit" class="tool-button">実行</button>
+        </form>
+
+        <div class="table-wrapper">
+            <table class="employee-table">
+                <thead>
+                    <tr>
+                        <th>氏名</th>
+                        <th>社員番号</th>
+                        <th>部門</th>
+                        <th>区分</th>
+                        <th>メールアドレス</th>
+                        <th>在籍状態</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var emp in Model)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-controller="Employee" asp-action="Index" asp-route-selectedId="@emp.Id">
+                                    @emp.Name
+                                </a>
+                            </td>
+                            <td>@emp.EmployeeNo</td>
+                            <td>@emp.Dept?.DeptName</td>
+                            <td>@(emp.Position == 1 ? "役員" : emp.Position == 2 ? "管理職員" : "一般職員")</td>
+                            <td>@emp.Email</td>
+                            <td>@(emp.Status == 1 ? "在籍" : emp.Status == 2 ? "休職" : "退職")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="new-button-area">
+            <a asp-controller="Employee" asp-action="Index" asp-route-createMode="true" class="new-button">
+                ＋ 新規登録
+            </a>
+        </div>
+    </section>
+
+    <section class="employee-right">
+
+        @if (createMode)
+        {
+            <a class="close-detail" asp-controller="Employee" asp-action="Index">×</a>
+
+            <div class="panel-title">新規社員登録</div>
+
+            <form asp-controller="Employee" asp-action="Create" method="post" class="compact-form">
+                <div class="form-grid">
+                    <label>社員番号</label>
+                    <input type="text" name="employeeNo" required />
+
+                    <label>氏名</label>
+                    <input type="text" name="name" required />
+
+                    <label>性別</label>
+                    <select name="gender">
+                        <option value="1">男</option>
+                        <option value="2">女</option>
+                        <option value="3">その他</option>
+                    </select>
+
+                    <label>部門</label>
+                    <select name="deptId">
+                        @foreach (var dept in departments!)
+                        {
+                            <option value="@dept.Id">@dept.DeptName</option>
+                        }
+                    </select>
+
+                    <label>区分</label>
+                    <select name="position">
+                        <option value="1">役員</option>
+                        <option value="2">管理職員</option>
+                        <option value="3">一般職員</option>
+                    </select>
+
+                    <label>在籍状態</label>
+                    <select name="status">
+                        <option value="1">在籍</option>
+                        <option value="2">休職</option>
+                        <option value="3">退職</option>
+                    </select>
+
+                    <label>生年月日</label>
+                    <input type="date" name="birth" required />
+
+                    <label>入社日</label>
+                    <input type="date" name="hireDate" required />
+
+                    <label>E-mail</label>
+                    <input type="email" name="email" required />
+                </div>
+
+                <div class="button-area">
+                    <button type="submit" class="update-button">登録</button>
+                </div>
+            </form>
+        }
+        else if (selectedEmployee != null)
+        {
+            <a class="close-detail" asp-controller="Employee" asp-action="Index">×</a>
+
+            <div class="panel-title">社員情報</div>
+
+            <div class="summary-card">
+                <div>
+                    <span>社員番号</span>
+                    <strong>@selectedEmployee.EmployeeNo</strong>
+                </div>
+
+                <div class="summary-name">
+                    @selectedEmployee.Name
+                </div>
+
+                <div>
+                    <span>部門</span>
+                    <strong>@selectedEmployee.Dept?.DeptName</strong>
+                </div>
+
+                <div>
+                    <span>在籍状態</span>
+                    <strong>@(selectedEmployee.Status == 1 ? "在籍" : selectedEmployee.Status == 2 ? "休職" : "退職")</strong>
+                </div>
+            </div>
+
+            <form asp-controller="Employee" asp-action="Update" method="post" class="compact-form">
+                <input type="hidden" name="id" value="@selectedEmployee.Id" />
+
+                <div class="form-grid">
+                    <label>社員番号</label>
+                    <input type="text" name="employeeNo" value="@selectedEmployee.EmployeeNo" />
+
+                    <label>氏名</label>
+                    <input type="text" name="name" value="@selectedEmployee.Name" />
+
+                    <label>性別</label>
+                    <select name="gender">
+                        <option value="1" selected="@(selectedEmployee.Gender == 1)">男</option>
+                        <option value="2" selected="@(selectedEmployee.Gender == 2)">女</option>
+                        <option value="3" selected="@(selectedEmployee.Gender == 3)">その他</option>
+                    </select>
+
+                    <label>部門</label>
+                    <select name="deptId">
+                        @foreach (var dept in departments!)
+                        {
+                            <option value="@dept.Id" selected="@(selectedEmployee.DeptId == dept.Id)">
+                                @dept.DeptName
+                            </option>
+                        }
+                    </select>
+
+                    <label>区分</label>
+                    <select name="position">
+                        <option value="1" selected="@(selectedEmployee.Position == 1)">役員</option>
+                        <option value="2" selected="@(selectedEmployee.Position == 2)">管理職員</option>
+                        <option value="3" selected="@(selectedEmployee.Position == 3)">一般職員</option>
+                    </select>
+
+                    <label>在籍状態</label>
+                    <select name="status">
+                        <option value="1" selected="@(selectedEmployee.Status == 1)">在籍</option>
+                        <option value="2" selected="@(selectedEmployee.Status == 2)">休職</option>
+                        <option value="3" selected="@(selectedEmployee.Status == 3)">退職</option>
+                    </select>
+
+                    <label>生年月日</label>
+                    <input type="date" name="birth" value="@selectedEmployee.Birth.ToString("yyyy-MM-dd")" />
+
+                    <label>入社日</label>
+                    <input type="date" name="hireDate" value="@selectedEmployee.HireDate.ToString("yyyy-MM-dd")" />
+
+                    <label>E-mail</label>
+                    <input type="email" name="email" value="@selectedEmployee.Email" />
+
+                    <label>最終更新日</label>
+                    <input type="text" value="@selectedEmployee.UpdatedAt.ToString("yyyy/MM/dd")" readonly />
+                </div>
+
+                <div class="button-area">
+                    <button type="submit" class="update-button">更新</button>
+                </div>
+            </form>
+
+            <form asp-controller="Employee" asp-action="Delete" method="post" class="delete-form"
+                  onsubmit="return confirm('本当に削除しますか？');">
+                <input type="hidden" name="id" value="@selectedEmployee.Id" />
+                <button type="submit" class="delete-button">削除</button>
+            </form>
+        }
+        else
+        {
+            <div class="empty-detail">
+                氏名をクリックすると詳細が表示されます。
+            </div>
+        }
+
+    </section>
+
+</div>

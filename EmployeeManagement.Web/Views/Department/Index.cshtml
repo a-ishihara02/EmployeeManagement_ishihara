@@ -1,0 +1,287 @@
+@using EmployeeManagementWeb.Infrastructures.Entities
+@model List<EmployeeManagementWeb.Infrastructures.Entities.DeptTable>
+
+@{
+    ViewData["Title"] = "部門一覧";
+
+    var selectedDepartment = ViewBag.SelectedDepartment as DeptTable;
+    bool createMode = ViewBag.CreateMode ?? false;
+}
+
+<div class="employee-page">
+
+    <section class="employee-left">
+
+        <form asp-controller="Department"
+              asp-action="Index"
+              method="get"
+              class="toolbar">
+
+            <select name="sortBy" class="sort-select">
+                <option value="id" selected="@(ViewBag.SortBy == "id")">ID</option>
+                <option value="name" selected="@(ViewBag.SortBy == "name")">部門名</option>
+                <option value="count" selected="@(ViewBag.SortBy == "count")">所属人数</option>
+                <option value="createdAt" selected="@(ViewBag.SortBy == "createdAt")">登録日</option>
+                <option value="updatedAt" selected="@(ViewBag.SortBy == "updatedAt")">更新日</option>
+            </select>
+
+            <select name="order" class="sort-select">
+                <option value="asc" selected="@(ViewBag.Order == "asc")">昇順</option>
+                <option value="desc" selected="@(ViewBag.Order == "desc")">降順</option>
+            </select>
+
+            <button type="submit" class="tool-button">
+                実行
+            </button>
+
+        </form>
+
+        <div class="table-wrapper">
+
+            <table class="employee-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>部門名</th>
+                        <th>所属人数</th>
+                        <th>登録日</th>
+                        <th>更新日</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var dept in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                @dept.Id
+                            </td>
+
+                            <td>
+                                <a asp-controller="Department"
+                                   asp-action="Index"
+                                   asp-route-selectedId="@dept.Id">
+
+                                    @dept.DeptName
+
+                                </a>
+                            </td>
+
+                            <td>
+                                @dept.Employees.Count 人
+                            </td>
+
+                            <td>
+                                @dept.CreatedAt.ToString("yyyy/MM/dd")
+                            </td>
+
+                            <td>
+                                @dept.UpdatedAt.ToString("yyyy/MM/dd")
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="new-button-area">
+
+            <a asp-controller="Department"
+               asp-action="Index"
+               asp-route-createMode="true"
+               class="new-button">
+
+                ＋ 新規部門登録
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="employee-right">
+
+        @if (createMode)
+        {
+            <a class="close-detail"
+               asp-controller="Department"
+               asp-action="Index">
+
+                ×
+
+            </a>
+
+            <div class="panel-title">
+                新規部門登録
+            </div>
+
+            <form asp-controller="Department"
+                  asp-action="Create"
+                  method="post"
+                  class="compact-form">
+
+                <div class="form-grid">
+
+                    <label>部門名</label>
+
+                    <input type="text"
+                           name="deptName"
+                           required />
+
+                </div>
+
+                <div class="button-area">
+
+                    <button type="submit"
+                            class="update-button">
+
+                        登録
+
+                    </button>
+
+                </div>
+
+            </form>
+        }
+        else if (selectedDepartment != null)
+        {
+            <a class="close-detail"
+               asp-controller="Department"
+               asp-action="Index">
+
+                ×
+
+            </a>
+
+            <div class="panel-title">
+                部門情報
+            </div>
+
+            <div class="summary-card">
+
+                <div>
+                    <span>部門ID</span>
+
+                    <strong>
+                        @selectedDepartment.Id
+                    </strong>
+                </div>
+
+                <div class="summary-name">
+                    @selectedDepartment.DeptName
+                </div>
+
+                <div>
+                    <span>所属人数</span>
+
+                    <strong>
+                        @selectedDepartment.Employees.Count 人
+                    </strong>
+                </div>
+
+                <div>
+                    <span>所属社員</span>
+
+                    <strong>
+
+                        @if (selectedDepartment.Employees.Any())
+                        {
+                            @string.Join(
+                                " / ",
+                                selectedDepartment.Employees.Select(e => e.Name)
+                            )
+                        }
+                        else
+                        {
+                            @:なし
+                        }
+
+                    </strong>
+                </div>
+
+                <div>
+                    <span>登録日</span>
+
+                    <strong>
+                        @selectedDepartment.CreatedAt.ToString("yyyy/MM/dd")
+                    </strong>
+                </div>
+
+                <div>
+                    <span>更新日</span>
+
+                    <strong>
+                        @selectedDepartment.UpdatedAt.ToString("yyyy/MM/dd")
+                    </strong>
+                </div>
+
+            </div>
+
+            <form asp-controller="Department"
+                  asp-action="Update"
+                  method="post"
+                  class="compact-form">
+
+                <input type="hidden"
+                       name="id"
+                       value="@selectedDepartment.Id" />
+
+                <div class="form-grid">
+
+                    <label>部門名</label>
+
+                    <input type="text"
+                           name="deptName"
+                           value="@selectedDepartment.DeptName" />
+
+                </div>
+
+                <div class="button-area">
+
+                    <button type="submit"
+                            class="update-button">
+
+                        更新
+
+                    </button>
+
+                </div>
+
+            </form>
+
+            <form asp-controller="Department"
+                  asp-action="Delete"
+                  method="post"
+                  class="delete-form"
+                  onsubmit="return confirm('本当に削除しますか？');">
+
+                <input type="hidden"
+                       name="id"
+                       value="@selectedDepartment.Id" />
+
+                <button type="submit"
+                        class="delete-button">
+
+                    削除
+
+                </button>
+
+            </form>
+        }
+        else
+        {
+            <div class="empty-detail">
+                部門名をクリックすると詳細が表示されます。
+            </div>
+        }
+
+    </section>
+
+</div>

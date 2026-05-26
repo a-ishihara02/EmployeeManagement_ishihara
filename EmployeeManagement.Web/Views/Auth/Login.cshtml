@@ -1,0 +1,56 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "ログイン";
+}
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>ログイン</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <h1>社員情報管理システム</h1>
+
+        <form method="post">
+
+            <div class="login-row">
+                <label>社員番号</label>
+                <input type="text" name="employeeNo" />
+            </div>
+
+            <div class="login-row">
+                <label>パスワード</label>
+                <input type="password" name="password" />
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="login-error">
+                    @ViewBag.Error
+                </div>
+            }
+
+            <button type="submit" class="login-button">
+                ログイン
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

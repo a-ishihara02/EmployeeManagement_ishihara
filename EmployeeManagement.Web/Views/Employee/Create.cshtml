@@ -1,0 +1,85 @@
+@using EmployeeManagementWeb.Infrastructures.Entities
+
+@{
+    ViewData["Title"] = "社員登録";
+
+    var departments = ViewBag.Departments as List<DeptTable>;
+}
+
+<h1>社員登録</h1>
+
+<form method="post">
+
+    <div>
+        <label>社員番号</label>
+        <input type="text" name="EmployeeNo" />
+    </div>
+
+    <div>
+        <label>氏名</label>
+        <input type="text" name="Name" />
+    </div>
+
+    <div>
+        <label>性別</label>
+        <select name="Gender">
+            <option value="1">男</option>
+            <option value="2">女</option>
+            <option value="3">その他</option>
+        </select>
+    </div>
+
+    <div>
+        <label>生年月日</label>
+        <input type="date" name="Birth" />
+    </div>
+
+    <div>
+        <label>メールアドレス</label>
+        <input type="email" name="Email" />
+    </div>
+
+    <div>
+        <label>入社日</label>
+        <input type="date" name="HireDate" />
+    </div>
+
+    <div>
+        <label>部門</label>
+        <select name="DeptId">
+
+            @foreach (var dept in departments!)
+            {
+                <option value="@dept.Id">
+                    @dept.DeptName
+                </option>
+            }
+
+        </select>
+    </div>
+
+    <div>
+        <label>役職</label>
+        <select name="Position">
+            <option value="1">役員</option>
+            <option value="2">管理職員</option>
+            <option value="3">一般職員</option>
+        </select>
+    </div>
+
+    <div>
+        <label>在籍状態</label>
+        <select name="Status">
+            <option value="1">在籍</option>
+            <option value="2">休職</option>
+            <option value="3">退職</option>
+        </select>
+    </div>
+
+    <br>
+
+    <button type="submit">
+        登録
+    </button>
+
+</form>
